@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tab Gardener Settings</title>
+  <link rel="stylesheet" href="options.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <h1><i class="fas fa-cog"></i> <span data-i18n="settings">Settings</span></h1>
+    </div>
+
+    <div class="settings-section">
+      <div class="setting-item">
+        <label for="thresholdSelect">
+          <i class="fas fa-hourglass-half"></i>
+          <span data-i18n="threshold">Inactivity Threshold</span>
+        </label>
+        <select id="thresholdSelect" class="setting-control">
+          <option value="600000">10 minutes</option>
+          <option value="1200000">20 minutes</option>
+          <option value="1800000">30 minutes</option>
+          <option value="3600000">1 hour</option>
+        </select>
+      </div>
+
+      <div class="setting-item">
+        <label for="languageSelect">
+          <i class="fas fa-language"></i>
+          <span data-i18n="language">Language</span>
+        </label>
+        <select id="languageSelect" class="setting-control">
+          <option value="en" data-i18n="english">English</option>
+          <option value="zh_CN" data-i18n="chinese">Chinese</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="info-section">
+      <h2><i class="fas fa-shield-alt"></i> <span data-i18n="permissions">Permissions</span></h2>
+      <p class="info-desc" data-i18n="permissionsDesc">This extension requires the following permissions to function:</p>
+      <ul class="permissions-list">
+        <li><i class="fas fa-check"></i> <span data-i18n="permissionTabs">Tabs - Monitor tab activity and close tabs</span></li>
+        <li><i class="fas fa-check"></i> <span data-i18n="permissionStorage">Storage - Save settings and tab activity data locally</span></li>
+        <li><i class="fas fa-check"></i> <span data-i18n="permissionAlarms">Alarms - Schedule periodic checks for inactive tabs</span></li>
+      </ul>
+    </div>
+
+    <div class="info-section">
+      <h2><i class="fas fa-lock"></i> <span data-i18n="privacy">Privacy</span></h2>
+      <p class="info-desc" data-i18n="privacyDesc">All data is stored locally on your device. No personal information is collected or transmitted.</p>
+    </div>
+
+    <div class="actions">
+      <button id="saveBtn" class="btn-primary">
+        <i class="fas fa-save"></i>
+        <span data-i18n="save">Save Settings</span>
+      </button>
+      <button id="resetBtn" class="btn-secondary">
+        <i class="fas fa-undo"></i>
+        <span data-i18n="reset">Reset</span>
+      </button>
+    </div>
+
+    <div class="footer">
+      <p>Tab Gardener v1.0.0</p>
+    </div>
+  </div>
+
+  <script src="../utils.js"></script>
+  <script src="options.js"></script>
+</body>
+</html>

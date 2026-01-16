@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tab Gardener</title>
+  <link rel="stylesheet" href="popup.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <h1><i class="fas fa-leaf"></i> <span data-i18n="appName">Tab Gardener</span></h1>
+      <div class="controls">
+        <button id="languageToggle" class="btn-icon" title="Toggle language">
+          <i class="fas fa-language"></i>
+        </button>
+        <button id="settingsBtn" class="btn-icon" title="Settings">
+          <i class="fas fa-cog"></i>
+        </button>
+      </div>
+    </div>
+
+    <div class="stats">
+      <div class="stat-card">
+        <div class="stat-value" id="inactiveCount">0</div>
+        <div class="stat-label" data-i18n="inactiveTabs">Inactive Tabs</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-value" id="totalCount">0</div>
+        <div class="stat-label" data-i18n="allTabs">All Tabs</div>
+      </div>
+    </div>
+
+    <div class="tabs-container">
+      <div class="tabs-header">
+        <button class="tab-btn active" data-tab="inactive">
+          <i class="fas fa-clock"></i>
+          <span data-i18n="inactiveTabs">Inactive Tabs</span>
+        </button>
+        <button class="tab-btn" data-tab="all">
+          <i class="fas fa-list"></i>
+          <span data-i18n="allTabs">All Tabs</span>
+        </button>
+      </div>
+
+      <div class="tabs-content">
+        <div id="inactiveTab" class="tab-content active">
+          <div class="action-bar">
+            <button id="cleanAllBtn" class="btn-primary">
+              <i class="fas fa-trash-alt"></i>
+              <span data-i18n="cleanAll">Clean All Inactive Tabs</span>
+            </button>
+          </div>
+          <div id="inactiveList" class="tab-list">
+            <!-- 不活跃标签页列表 -->
+          </div>
+        </div>
+
+        <div id="allTab" class="tab-content">
+          <div class="expand-control">
+            <button id="toggleExpandBtn" class="btn-secondary">
+              <i class="fas fa-chevron-up"></i>
+              <span data-i18n="collapse">Collapse</span>
+            </button>
+          </div>
+          <div id="allList" class="tab-list">
+            <!-- 所有标签页列表 -->
+          </div>
+          <div class="memory-note">
+            <i class="fas fa-info-circle"></i>
+            <span data-i18n="memoryNote">Note: Memory values are estimated based on website type</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer">
+      <div class="threshold-info">
+        <i class="fas fa-hourglass-half"></i>
+        <span data-i18n="threshold">Threshold</span>: <span id="thresholdValue">30m</span>
+      </div>
+    </div>
+  </div>
+
+  <script src="../utils.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>
